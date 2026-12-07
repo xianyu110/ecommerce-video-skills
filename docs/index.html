@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ecommerce Video Skills · 电商短视频 Agent Skills</title>
+  <meta name="description" content="13 个电商短视频 Agent Skills：钩子、分镜、edge-tts 配音、字幕花字、本地 ffmpeg 成片。一张商品图到 9:16 带货视频。适用于 Claude Code / Codex / Cursor。">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="canonical" href="https://video-skills.momoai.asia/">
+  <meta property="og:title" content="Ecommerce Video Skills">
+  <meta property="og:description" content="One product photo → a ready-to-post 9:16 ecommerce video. 13 Agent Skills, local ffmpeg render, no API key required for assembly.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://video-skills.momoai.asia/">
+  <meta property="og:image" content="https://upload.maynor1024.live/file/1791169828136_evs-one-photo-to-video.jpg">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <span class="logo">🎬</span>
+        <span>Ecommerce Video Skills</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="hide-sm" href="#skills" data-i18n="nav_skills">Skills</a>
+        <a class="hide-sm" href="#pipeline" data-i18n="nav_pipeline">流水线</a>
+        <a class="hide-sm" href="#install" data-i18n="nav_install">安装</a>
+        <a class="hide-sm" href="#demo" data-i18n="nav_demo">Demo</a>
+        <button type="button" class="lang-btn active" id="btn-zh" aria-pressed="true">中文</button>
+        <button type="button" class="lang-btn" id="btn-en" aria-pressed="false">EN</button>
+        <a class="btn btn-ghost" href="https://github.com/xianyu110/ecommerce-video-skills" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero">
+      <div>
+        <div class="kicker" data-i18n="kicker">开源 Agent Skills · MIT · 本地成片</div>
+        <h1 data-i18n="hero_title">一张商品图，做成可发布的 9:16 带货短视频</h1>
+        <p class="lead" data-i18n="hero_lead">把写钩子、拆爆款、分镜、配音、字幕花字、剪辑导出拆成 13 个可单独安装的 Skill。给 Claude Code / Codex / Cursor 用；本地 Python + ffmpeg 真正出片，成片步骤不需要 API Key。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#install" data-i18n="cta_install">一行安装</a>
+          <a class="btn btn-ghost" href="https://github.com/xianyu110/ecommerce-video-skills" target="_blank" rel="noopener" data-i18n="cta_repo">查看仓库</a>
+          <a class="btn btn-ghost" href="media/aura-bottle-9x16.mp4" target="_blank" rel="noopener" data-i18n="cta_demo">下载 Demo MP4</a>
+        </div>
+        <div class="meta-row">
+          <span class="chip">13 Skills</span>
+          <span class="chip">edge-tts</span>
+          <span class="chip">ffmpeg</span>
+          <span class="chip">抖音 / TikTok Shop / 视频号</span>
+          <span class="chip">Claude · Codex · Cursor</span>
+        </div>
+      </div>
+      <aside class="hero-card" id="demo">
+        <video controls playsinline preload="metadata" poster="https://upload.maynor1024.live/file/1791169828136_evs-one-photo-to-video.jpg">
+          <source src="media/aura-bottle-9x16.mp4" type="video/mp4">
+        </video>
+        <p class="hero-note" data-i18n="hero_note">示例：虚构商品 AURA · 本地 assemble.py 渲染 · 1080×1920</p>
+      </aside>
+    </section>
+
+    <section class="wrap">
+      <h2 class="section-title" data-i18n="why_title">和「一堆提示词」的区别</h2>
+      <p class="section-sub" data-i18n="why_sub">不只是文案模板：从 storyboard.json 到配音、转场、字幕、BGM 闪避和响度标准化，本地一条流水线跑完。</p>
+      <div class="grid-3">
+        <article class="card">
+          <div class="tag" data-i18n="why1_tag">可运行</div>
+          <h3 data-i18n="why1_title">本地真实成片</h3>
+          <p data-i18n="why1_body">edge-tts 逐句配音 → Ken Burns / 视频镜头 → xfade → ASS 字幕花字 → BGM 闪避 → loudnorm ≈ -14 LUFS → MP4 + SRT。</p>
+        </article>
+        <article class="card">
+          <div class="tag" data-i18n="why2_tag">可复用</div>
+          <h3 data-i18n="why2_title">爆款拆解复刻</h3>
+          <p data-i18n="why2_body">丢链接或转写，拆 5-beat 结构，换成你的商品，直接输出可渲染的 storyboard.json。</p>
+        </article>
+        <article class="card">
+          <div class="tag" data-i18n="why3_tag">可出海</div>
+          <h3 data-i18n="why3_title">多语言与平台规格</h3>
+          <p data-i18n="why3_body">同一份分镜加英文字段即可 `--lang en`；导出抖音 / TikTok Shop / 视频号 / 小红书等规格，注意安全区。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="skills">
+      <h2 class="section-title" data-i18n="skills_title">13 个 Skills</h2>
+      <p class="section-sub" data-i18n="skills_sub">每个 Skill 自包含：SKILL.md + 需要的脚本。只复制你要用的即可。</p>
+      <div class="grid-skills">
+        <article class="card"><div class="tag">image-to-video-shots</div><h3 data-i18n="s1_t">主图转视频</h3><p data-i18n="s1_d">商品图 → 图生视频镜头提示词 + 商品一致性锁 + 本地 Ken Burns 兜底。</p></article>
+        <article class="card"><div class="tag">viral-remake</div><h3 data-i18n="s2_t">爆款拆解复刻</h3><p data-i18n="s2_d">链接/转写 → 8 维拆解 + 5-beat → 3 个复刻角度 → storyboard.json。</p></article>
+        <article class="card"><div class="tag">hook-3s-script</div><h3 data-i18n="s3_t">3 秒钩子脚本</h3><p data-i18n="s3_d">9 种钩子类型，一次出 6–10 版开场（台词+画面+花字），带广告法自检。</p></article>
+        <article class="card"><div class="tag">selling-point-storyboard</div><h3 data-i18n="s4_t">卖点分镜表</h3><p data-i18n="s4_d">15/30/60 秒结构，一镜一信息，输出 Markdown + 可渲染 storyboard.json。</p></article>
+        <article class="card"><div class="tag">multi-model-shot-prompts</div><h3 data-i18n="s5_t">多模型镜头提示词</h3><p data-i18n="s5_d">通用骨架适配多家图生视频模型，不编造价格或私有参数。</p></article>
+        <article class="card"><div class="tag">ai-voiceover-edge-tts</div><h3 data-i18n="s6_t">AI 口播配音</h3><p data-i18n="s6_d">edge-tts 逐句合成、去静音、时长统计与缓存；多音色可选。</p></article>
+        <article class="card"><div class="tag">subtitles-and-text-effects</div><h3 data-i18n="s7_t">字幕与花字</h3><p data-i18n="s7_d">ASS 四样式：字幕 / 弹出花字 / 贴纸 / CTA，关键词高亮与安全区。</p></article>
+        <article class="card"><div class="tag">ffmpeg-auto-assemble</div><h3 data-i18n="s8_t">ffmpeg 自动成片</h3><p data-i18n="s8_d">一条命令拼完整条短视频：配音、转场、字幕、BGM、响度标准化。</p></article>
+        <article class="card"><div class="tag">platform-spec-export</div><h3 data-i18n="s9_t">平台规格导出</h3><p data-i18n="s9_d">母版一键导出多平台比例与安全区预览报告。</p></article>
+        <article class="card"><div class="tag">live-stream-clips</div><h3 data-i18n="s10_t">直播切片</h3><p data-i18n="s10_d">时间戳 / 字幕关键词 / 停顿提议选段，批量导出竖屏切片。</p></article>
+        <article class="card"><div class="tag">unboxing-comparison-review</div><h3 data-i18n="s11_t">开箱 / 对比评测</h3><p data-i18n="s11_d">结构、拍摄清单与公平对比规则，避免踩广告法雷区。</p></article>
+        <article class="card"><div class="tag">multilingual-dubbing</div><h3 data-i18n="s12_t">多语言配音</h3><p data-i18n="s12_d">同一分镜加本地化字段，`--lang` 一键渲染多语言版本。</p></article>
+        <article class="card"><div class="tag">cover-title-ab</div><h3 data-i18n="s13_t">封面与标题 A/B</h3><p data-i18n="s13_d">干净底图或多帧封面 + 多标题版式，附测试记录思路。</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="pipeline">
+      <h2 class="section-title" data-i18n="pipe_title">推荐流水线</h2>
+      <p class="section-sub" data-i18n="pipe_sub">从商品图到可发布成片；图生视频模型是可选项，没有模型也能本地出片。</p>
+      <div class="pipeline">
+<pre>商品图 ──► hook-3s-script ──► selling-point-storyboard ──► storyboard.json
+  │              ▲                        │
+  │              └── viral-remake
+  └► image-to-video-shots ◄── multi-model-shot-prompts（可选）
+                                      ▼
+   ai-voiceover-edge-tts ─► subtitles-and-text-effects ─► ffmpeg-auto-assemble ─► MP4 + SRT
+                                                                 │
+     platform-spec-export / cover-title-ab / multilingual-dubbing ◄┘</pre>
+      </div>
+    </section>
+
+    <section class="wrap" id="install">
+      <h2 class="section-title" data-i18n="install_title">安装与 30 秒跑通</h2>
+      <p class="section-sub" data-i18n="install_sub">需要本机安装 ffmpeg（含 libass）。Python 依赖：pillow、numpy、edge-tts。</p>
+      <div class="install">
+        <div class="codebox">
+          <div class="label" data-i18n="install_label1">Skills CLI / 插件市场</div>
+          <button class="copy" type="button" data-copy="npx skills add xianyu110/ecommerce-video-skills">Copy</button>
+          <pre id="cmd1">npx skills add xianyu110/ecommerce-video-skills
+
+# Claude Code
+/plugin marketplace add xianyu110/ecommerce-video-skills</pre>
+        </div>
+        <div class="codebox">
+          <div class="label" data-i18n="install_label2">手动安装 + 示例成片</div>
+          <button class="copy" type="button" data-copy="git clone https://github.com/xianyu110/ecommerce-video-skills.git && cd ecommerce-video-skills && pip install -r requirements.txt && python scripts/assemble.py examples/aura-bottle/storyboard.json -o out/aura.mp4">Copy</button>
+          <pre>git clone https://github.com/xianyu110/ecommerce-video-skills.git
+cd ecommerce-video-skills
+pip install -r requirements.txt
+python scripts/assemble.py examples/aura-bottle/storyboard.json -o out/aura.mp4</pre>
+        </div>
+      </div>
+      <div class="steps" style="margin-top:1rem">
+        <div class="step"><div class="step-num">1</div><div><strong data-i18n="step1_t">装 Skill</strong><p data-i18n="step1_d" style="margin:.25rem 0 0;color:var(--muted)">用 skills CLI，或把 `skills/*` 拷到 Claude / Codex / Cursor 的 skills 目录。</p></div></div>
+        <div class="step"><div class="step-num">2</div><div><strong data-i18n="step2_t">对 agent 直接说需求</strong><p data-i18n="step2_d" style="margin:.25rem 0 0;color:var(--muted)">例如：「用 viral-remake 拆这条抖音，换成我的保温杯，出 15 秒分镜并本地成片。」</p></div></div>
+        <div class="step"><div class="step-num">3</div><div><strong data-i18n="step3_t">可选：图生视频模型</strong><p data-i18n="step3_d" style="margin:.25rem 0 0;color:var(--muted)">没有云端视频模型也能 Ken Burns 出片；有模型时用 multi-model-shot-prompts 适配提示词。</p></div></div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2 class="section-title" data-i18n="related_title">相关项目</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3><a href="https://github.com/xianyu110/ecommerce-image-skills" target="_blank" rel="noopener">ecommerce-image-skills</a></h3>
+          <p data-i18n="rel1">姊妹仓库：电商出图 Skills。先出图，再用本仓库做成视频。</p>
+        </article>
+        <article class="card">
+          <h3><a href="https://gptimage2.asia/?utm_source=video-skills&utm_medium=site" target="_blank" rel="noopener">gptimage2.asia</a></h3>
+          <p data-i18n="rel2">浏览器里试用 GPT Image，快速做出视频要用的商品图。</p>
+        </article>
+        <article class="card">
+          <h3><a href="credits.md">Credits</a></h3>
+          <p data-i18n="rel3">致谢与第三方许可说明（MIT）。平台规则以各平台官方文档为准。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p data-i18n="footer">MIT © <a href="https://github.com/xianyu110">xianyu110</a> · 站点托管于 GitHub Pages · <a href="https://github.com/xianyu110/ecommerce-video-skills">源码</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const I18N = {
+      zh: {
+        nav_skills: "Skills", nav_pipeline: "流水线", nav_install: "安装", nav_demo: "Demo",
+        kicker: "开源 Agent Skills · MIT · 本地成片",
+        hero_title: "一张商品图，做成可发布的 9:16 带货短视频",
+        hero_lead: "把写钩子、拆爆款、分镜、配音、字幕花字、剪辑导出拆成 13 个可单独安装的 Skill。给 Claude Code / Codex / Cursor 用；本地 Python + ffmpeg 真正出片，成片步骤不需要 API Key。",
+        cta_install: "一行安装", cta_repo: "查看仓库", cta_demo: "下载 Demo MP4",
+        hero_note: "示例：虚构商品 AURA · 本地 assemble.py 渲染 · 1080×1920",
+        why_title: "和「一堆提示词」的区别",
+        why_sub: "不只是文案模板：从 storyboard.json 到配音、转场、字幕、BGM 闪避和响度标准化，本地一条流水线跑完。",
+        why1_tag: "可运行", why1_title: "本地真实成片", why1_body: "edge-tts 逐句配音 → Ken Burns / 视频镜头 → xfade → ASS 字幕花字 → BGM 闪避 → loudnorm ≈ -14 LUFS → MP4 + SRT。",
+        why2_tag: "可复用", why2_title: "爆款拆解复刻", why2_body: "丢链接或转写，拆 5-beat 结构，换成你的商品，直接输出可渲染的 storyboard.json。",
+        why3_tag: "可出海", why3_title: "多语言与平台规格", why3_body: "同一份分镜加英文字段即可 `--lang en`；导出抖音 / TikTok Shop / 视频号 / 小红书等规格，注意安全区。",
+        skills_title: "13 个 Skills", skills_sub: "每个 Skill 自包含：SKILL.md + 需要的脚本。只复制你要用的即可。",
+        s1_t: "主图转视频", s1_d: "商品图 → 图生视频镜头提示词 + 商品一致性锁 + 本地 Ken Burns 兜底。",
+        s2_t: "爆款拆解复刻", s2_d: "链接/转写 → 8 维拆解 + 5-beat → 3 个复刻角度 → storyboard.json。",
+        s3_t: "3 秒钩子脚本", s3_d: "9 种钩子类型，一次出 6–10 版开场（台词+画面+花字），带广告法自检。",
+        s4_t: "卖点分镜表", s4_d: "15/30/60 秒结构，一镜一信息，输出 Markdown + 可渲染 storyboard.json。",
+        s5_t: "多模型镜头提示词", s5_d: "通用骨架适配多家图生视频模型，不编造价格或私有参数。",
+        s6_t: "AI 口播配音", s6_d: "edge-tts 逐句合成、去静音、时长统计与缓存；多音色可选。",
+        s7_t: "字幕与花字", s7_d: "ASS 四样式：字幕 / 弹出花字 / 贴纸 / CTA，关键词高亮与安全区。",
+        s8_t: "ffmpeg 自动成片", s8_d: "一条命令拼完整条短视频：配音、转场、字幕、BGM、响度标准化。",
+        s9_t: "平台规格导出", s9_d: "母版一键导出多平台比例与安全区预览报告。",
+        s10_t: "直播切片", s10_d: "时间戳 / 字幕关键词 / 停顿提议选段，批量导出竖屏切片。",
+        s11_t: "开箱 / 对比评测", s11_d: "结构、拍摄清单与公平对比规则，避免踩广告法雷区。",
+        s12_t: "多语言配音", s12_d: "同一分镜加本地化字段，`--lang` 一键渲染多语言版本。",
+        s13_t: "封面与标题 A/B", s13_d: "干净底图或多帧封面 + 多标题版式，附测试记录思路。",
+        pipe_title: "推荐流水线", pipe_sub: "从商品图到可发布成片；图生视频模型是可选项，没有模型也能本地出片。",
+        install_title: "安装与 30 秒跑通", install_sub: "需要本机安装 ffmpeg（含 libass）。Python 依赖：pillow、numpy、edge-tts。",
+        install_label1: "Skills CLI / 插件市场", install_label2: "手动安装 + 示例成片",
+        step1_t: "装 Skill", step1_d: "用 skills CLI，或把 skills/* 拷到 Claude / Codex / Cursor 的 skills 目录。",
+        step2_t: "对 agent 直接说需求", step2_d: "例如：「用 viral-remake 拆这条抖音，换成我的保温杯，出 15 秒分镜并本地成片。」",
+        step3_t: "可选：图生视频模型", step3_d: "没有云端视频模型也能 Ken Burns 出片；有模型时用 multi-model-shot-prompts 适配提示词。",
+        related_title: "相关项目",
+        rel1: "姊妹仓库：电商出图 Skills。先出图，再用本仓库做成视频。",
+        rel2: "浏览器里试用 GPT Image，快速做出视频要用的商品图。",
+        rel3: "致谢与第三方许可说明（MIT）。平台规则以各平台官方文档为准。",
+        footer: 'MIT © <a href="https://github.com/xianyu110">xianyu110</a> · 站点托管于 GitHub Pages · <a href="https://github.com/xianyu110/ecommerce-video-skills">源码</a>'
+      },
+      en: {
+        nav_skills: "Skills", nav_pipeline: "Pipeline", nav_install: "Install", nav_demo: "Demo",
+        kicker: "Open-source Agent Skills · MIT · Local render",
+        hero_title: "One product photo → a ready-to-post 9:16 ecommerce video",
+        hero_lead: "Thirteen installable Agent Skills for hooks, viral remakes, storyboards, edge-tts voice-over, captions, and a real local ffmpeg pipeline. Works with Claude Code, Codex, and Cursor — no API key needed for assembly.",
+        cta_install: "Install", cta_repo: "GitHub repo", cta_demo: "Download demo MP4",
+        hero_note: "Sample: fictional product AURA · rendered by assemble.py · 1080×1920",
+        why_title: "More than prompt packs",
+        why_sub: "From storyboard.json to voice-over, transitions, captions, ducked BGM and loudness normalization — a pipeline that actually renders.",
+        why1_tag: "Runnable", why1_title: "Local final cut", why1_body: "edge-tts lines → Ken Burns / clip shots → xfade → ASS captions → ducked BGM → loudnorm ≈ -14 LUFS → MP4 + SRT.",
+        why2_tag: "Reusable", why2_title: "Viral remake", why2_body: "Paste a link or transcript, extract a 5-beat structure, map it to your product, and emit a renderable storyboard.json.",
+        why3_tag: "Global", why3_title: "Localization & platform specs", why3_body: "Add English fields and render with --lang en; export Douyin / TikTok Shop / Channels / Xiaohongshu specs with safe zones.",
+        skills_title: "13 Skills", skills_sub: "Each skill is self-contained: SKILL.md plus the scripts it needs. Copy only what you use.",
+        s1_t: "Image → video shots", s1_d: "Product stills → image-to-video prompts with identity lock + local Ken Burns fallback.",
+        s2_t: "Viral remake", s2_d: "Link/transcript → breakdown + 5-beat remake angles → storyboard.json.",
+        s3_t: "3-second hooks", s3_d: "Nine hook types, 6–10 openings with line, shot, and on-screen text, plus claim checks.",
+        s4_t: "Selling-point storyboard", s4_d: "15/30/60s structures, one idea per shot, Markdown + renderable JSON.",
+        s5_t: "Model-agnostic prompts", s5_d: "One shot skeleton adapted across video models — no invented prices or private params.",
+        s6_t: "AI voice-over", s6_d: "edge-tts per line with silence trim, duration stats, cache, and voice picks.",
+        s7_t: "Subtitles & text effects", s7_d: "Four ASS styles: subtitles, pop titles, stickers, CTA — with safe zones.",
+        s8_t: "ffmpeg auto-assemble", s8_d: "One command for voice, transitions, captions, BGM, and loudness.",
+        s9_t: "Platform export", s9_d: "Export multi-platform ratios and a safe-zone report from one master.",
+        s10_t: "Live-stream clips", s10_d: "Cut vertical highlights via timestamps, transcript keywords, or pause cues.",
+        s11_t: "Unboxing & comparison", s11_d: "Structures, shot lists, and fair-comparison rules for review videos.",
+        s12_t: "Multilingual dubbing", s12_d: "Localize fields on the same storyboard and render with --lang.",
+        s13_t: "Cover & title A/B", s13_d: "Clean stills or frame picks plus title layouts for click tests.",
+        pipe_title: "Suggested pipeline", pipe_sub: "From product photos to a postable cut. Cloud video models are optional.",
+        install_title: "Install & 30-second demo", install_sub: "Requires local ffmpeg with libass. Python deps: pillow, numpy, edge-tts.",
+        install_label1: "Skills CLI / marketplace", install_label2: "Manual install + sample render",
+        step1_t: "Install the skills", step1_d: "Use the skills CLI, or copy skills/* into your Claude / Codex / Cursor skills folder.",
+        step2_t: "Ask the agent in plain language", step2_d: "Example: “Use viral-remake on this clip, swap in my bottle, make a 15s storyboard and render locally.”",
+        step3_t: "Optional video models", step3_d: "Ken Burns still works without a cloud model; use multi-model-shot-prompts when you have one.",
+        related_title: "Related",
+        rel1: "Sister repo for ecommerce image skills — generate stills first, then turn them into video here.",
+        rel2: "Try GPT Image in the browser to make product stills for this pipeline.",
+        rel3: "Credits and third-party licenses (MIT). Always follow each platform’s official upload rules.",
+        footer: 'MIT © <a href="https://github.com/xianyu110">xianyu110</a> · Hosted on GitHub Pages · <a href="https://github.com/xianyu110/ecommerce-video-skills">Source</a>'
+      }
+    };
+
+    function applyLang(lang) {
+      const dict = I18N[lang] || I18N.zh;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (!dict[key]) return;
+        if (key === 'footer') el.innerHTML = dict[key];
+        else el.textContent = dict[key];
+      });
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-zh').setAttribute('aria-pressed', lang === 'zh' ? 'true' : 'false');
+      document.getElementById('btn-en').setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+      try { localStorage.setItem('evs-lang', lang); } catch (_) {}
+    }
+
+    document.getElementById('btn-zh').addEventListener('click', () => applyLang('zh'));
+    document.getElementById('btn-en').addEventListener('click', () => applyLang('en'));
+    document.querySelectorAll('.copy').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy') || '';
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = 'Copy'; }, 1200);
+        } catch (_) {
+          btn.textContent = 'Select & copy';
+        }
+      });
+    });
+
+    let start = 'zh';
+    try {
+      const saved = localStorage.getItem('evs-lang');
+      if (saved === 'en' || saved === 'zh') start = saved;
+      else if ((navigator.language || '').toLowerCase().startsWith('en')) start = 'en';
+    } catch (_) {}
+    applyLang(start);
+  </script>
+</body>
+</html>
