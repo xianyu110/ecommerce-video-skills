@@ -17,6 +17,8 @@
 
 [Website](https://video-skills.momoai.asia/) · [中文](#-中文) · [English](#-english) · [效果 Demo](#-效果--demo) · [Skills](#-skills--技能列表) · [Related](#-related--相关链接)
 
+<p><strong>🔑 需要 API 调用？</strong> <a href="https://tryallapi.com/register?aff=5A6A">TryAllAPI</a>：一个 Key 调用 GPT-6.3 Astra / Claude Opus 5.6 / Gemini 等 278 个模型（OpenAI 兼容，<code>https://tryallapi.com/v1</code>）· <a href="https://xianyu110.github.io/tryallapi-hub/">全模型实测汇总</a></p>
+
 <br>
 
 <img src="https://upload.maynor1024.live/file/1791169827501_evs-one-photo-demo.gif" width="300" alt="ecommerce-video-skills demo: one product photo rendered into a 15s 9:16 video by scripts/assemble.py">
